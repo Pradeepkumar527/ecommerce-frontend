@@ -1,0 +1,28 @@
+import { Component } from '@angular/core';
+import { Product } from '../../common/product';
+import { ProductService } from '../../services/productService';
+
+@Component({
+  selector: 'app-product-list',
+  standalone: false,
+  templateUrl: './product-list-grid.html',
+  styleUrl: './product-list.css',
+})
+export class ProductList {
+
+  products:Product[] = [];
+
+  constructor(private productService:ProductService){}
+  ngOnInit():void {
+    this.listProducts();
+  }
+
+  listProducts() {
+    this.productService.getProductList().subscribe(
+      data=> {
+        this.products=data;
+      }
+    )
+  }
+}
+
